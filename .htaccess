@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------------
+# C6 / hardening - Apache rules (XAMPP honours .htaccess in htdocs by default)
+# ---------------------------------------------------------------------------
+
+# No directory listing
+Options -Indexes
+
+# Never serve configuration, SQL dumps, backups, logs, notes or other non-page files.
+# (The original project exposed database.sql, FEFO_MIGRATION.sql and dashboard.php.bak.)
+<FilesMatch "(\.(env|sql|bak|old|orig|log|md|ini|json|lock|sh|txt|example)$|^\.env|^\.git)">
+    Require all denied
+</FilesMatch>
+
+# Internal include files must never be requested directly
+<FilesMatch "^(config|bootstrap|security|connection)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Hide the PHP version when PHP runs as an Apache module
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+</IfModule>

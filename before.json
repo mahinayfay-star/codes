@@ -1,0 +1,142 @@
+{
+    "target": "http:\/\/localhost\/clinic_inventory",
+    "time": "2026-11-23T03:12:40+01:00",
+    "results": [
+        {
+            "id": "TC-01",
+            "control": "C3",
+            "title": "SQL injection string typed in the login form",
+            "expected": "Login rejected, no database error shown",
+            "pass": true,
+            "observed": "HTTP 200, not logged in, no database error text"
+        },
+        {
+            "id": "TC-02",
+            "control": "C2",
+            "title": "Open restricted pages by typing the URL without signing in",
+            "expected": "Every page redirects to login.php",
+            "pass": true,
+            "observed": "All 6 pages redirected to login.php"
+        },
+        {
+            "id": "TC-03",
+            "control": "C2",
+            "title": "Staff\/Viewer call admin or staff pages and actions directly (URL and crafted POST)",
+            "expected": "HTTP 403 for every attempt",
+            "pass": true,
+            "observed": "All 8 attempts answered with HTTP 403"
+        },
+        {
+            "id": "TC-04",
+            "control": "C5",
+            "title": "CSRF: add an item with a forged request (no token)",
+            "expected": "Forged request rejected (HTTP 403), item not saved",
+            "pass": false,
+            "observed": "Forged request: HTTP 302, item WAS saved; genuine request with token: saved"
+        },
+        {
+            "id": "TC-05",
+            "control": "C2\/C5",
+            "title": "Admin deactivates their own account through a crafted request",
+            "expected": "Refused; the account stays active",
+            "pass": false,
+            "observed": "Account was deactivated (next request: HTTP 302 -> login.php?msg=deactivated)"
+        },
+        {
+            "id": "TC-06",
+            "control": "C1",
+            "title": "Create a user with the password \"12345678\"",
+            "expected": "Rejected by the password policy (account not created)",
+            "pass": false,
+            "observed": "Account created with a weak password (redirected to the user list)"
+        },
+        {
+            "id": "TC-07",
+            "control": "C4",
+            "title": "Session ID before and after login",
+            "expected": "A NEW session ID is issued at login",
+            "pass": false,
+            "observed": "before=5rph33pb..., after=5rph33pb... (same ID: vulnerable to fixation)"
+        },
+        {
+            "id": "TC-08",
+            "control": "C4",
+            "title": "Session cookie flags",
+            "expected": "HttpOnly and SameSite are set (Secure is added automatically under HTTPS)",
+            "pass": false,
+            "observed": "Set-Cookie flags: HttpOnly=NO, SameSite=NO, Secure=no (expected on plain http)"
+        },
+        {
+            "id": "TC-09",
+            "control": "C4",
+            "title": "Reuse the old session cookie after logout",
+            "expected": "Redirected to login (old session is dead)",
+            "pass": true,
+            "observed": "HTTP 302 -> login.php"
+        },
+        {
+            "id": "TC-10",
+            "control": "C3",
+            "title": "Store <script> in an item name and reflect it in search",
+            "expected": "Output is encoded (&lt;script&gt;), nothing executes",
+            "pass": true,
+            "observed": "item list encoded (&lt;script&gt; seen); search term encoded"
+        },
+        {
+            "id": "TC-11",
+            "control": "C7",
+            "title": "Send malformed input (array instead of text, bad id) to provoke an error",
+            "expected": "Generic message; no file paths, stack traces or SQL details",
+            "pass": false,
+            "observed": "Page exposes technical details (found 'Fatal error')"
+        },
+        {
+            "id": "TC-12",
+            "control": "C7",
+            "title": "Audit log shows failed logins and denied access (events caused by TC-01 to TC-03)",
+            "expected": "LOGIN_FAILED and ACCESS_DENIED entries exist",
+            "pass": false,
+            "observed": "LOGIN_FAILED MISSING, ACCESS_DENIED MISSING"
+        },
+        {
+            "id": "TC-13",
+            "control": "Extra A",
+            "title": "Security response headers on the login page",
+            "expected": "CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy present",
+            "pass": false,
+            "observed": "Missing: content-security-policy, x-frame-options, x-content-type-options, referrer-policy"
+        },
+        {
+            "id": "TC-14",
+            "control": "C6",
+            "title": "Download database.sql, FEFO_MIGRATION.sql, dashboard.php.bak, .env by URL",
+            "expected": "None of them is served",
+            "pass": false,
+            "observed": "Downloadable: \/database.sql, \/FEFO_MIGRATION.sql, \/dashboard.php.bak"
+        },
+        {
+            "id": "TC-15",
+            "control": "C6",
+            "title": "Protected folders and include files (.htaccess)",
+            "expected": "HTTP 403 for logs\/, database\/, tools\/, bootstrap.php",
+            "pass": true,
+            "observed": "All blocked"
+        },
+        {
+            "id": "TC-16",
+            "control": "C4",
+            "title": "Session unused for 5 seconds",
+            "expected": "Redirected to login (session expired)",
+            "pass": false,
+            "observed": "HTTP 200 (page still served: no idle timeout)"
+        },
+        {
+            "id": "TC-17",
+            "control": "C1",
+            "title": "8 wrong passwords for one account, then the CORRECT password",
+            "expected": "Account temporarily locked; the correct password is refused",
+            "pass": false,
+            "observed": "Correct password accepted after 8 failures (no lockout); last message: \"Invalid username or password.\""
+        }
+    ]
+}

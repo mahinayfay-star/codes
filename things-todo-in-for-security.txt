@@ -1,0 +1,69 @@
+use the cmd for this-C:\xammp\mysql\bin\mysql.exe -u root -e "DELETE FROM login_attempts;" clinic_inve_secure
+
+for cheking the limited user acc or droping it(DROP USER IF EXISTS 'clinic_app'@'localhost';
+FLUSH PRIVILEGES; (SELECT User, Host FROM mysql.user WHERE User = 'clinic_app';)
+
+for testing (cd /d C:\xammp\htdocs\clinic_inventory_secure
+C:\xammp\php\php.exe tools\security_tests.php --base=http://localhost/clinic_inventory_secure --admin="admin:Adm1n#Clinic2026" --staff="staff1:St@ff#Clinic2026" --viewer="viewer1:V1ewer#Clinic2026" --idle-wait=12 --json=after.json
+
+in security.php (you can change the time for login faild attempts.(60 seconds = 1 minute
+120 seconds = 2 minutes
+180 seconds = 3 minutes
+240 seconds = 4 minutes
+300 seconds = 5 minutes
+360 seconds = 6 minutes
+420 seconds = 7 minutes
+480 seconds = 8 minutes
+540 seconds = 9 minutes
+600 seconds = 10 minutes
+660 seconds = 11 minutes
+720 seconds = 12 minutes
+780 seconds = 13 minutes
+840 seconds = 14 minutes
+900 seconds = 15 minutes
+960 seconds = 16 minutes
+1020 seconds = 17 minutes
+1080 seconds = 18 minutes
+1140 seconds = 19 minutes
+1200 seconds = 20 minutes
+1260 seconds = 21 minutes
+1320 seconds = 22 minutes
+1380 seconds = 23 minutes
+1440 seconds = 24 minutes
+1500 seconds = 25 minutes
+1560 seconds = 26 minutes
+1620 seconds = 27 minutes
+1680 seconds = 28 minutes
+1740 seconds = 29 minutes
+1800 seconds = 30 minutes
+1860 seconds = 31 minutes
+1920 seconds = 32 minutes
+1980 seconds = 33 minutes
+2040 seconds = 34 minutes
+2100 seconds = 35 minutes
+2160 seconds = 36 minutes
+2220 seconds = 37 minutes
+2280 seconds = 38 minutes
+2340 seconds = 39 minutes
+2400 seconds = 40 minutes
+2460 seconds = 41 minutes
+2520 seconds = 42 minutes
+2580 seconds = 43 minutes
+2640 seconds = 44 minutes
+2700 seconds = 45 minutes
+2760 seconds = 46 minutes
+2820 seconds = 47 minutes
+2880 seconds = 48 minutes
+2940 seconds = 49 minutes
+3000 seconds = 50 minutes
+3060 seconds = 51 minutes
+3120 seconds = 52 minutes
+3180 seconds = 53 minutes
+3240 seconds = 54 minutes
+3300 seconds = 55 minutes
+3360 seconds = 56 minutes
+3420 seconds = 57 minutes
+3480 seconds = 58 minutes
+3540 seconds = 59 minutes
+3600 seconds = 60 minutes (1 hour) )
+
